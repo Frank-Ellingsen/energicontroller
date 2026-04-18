@@ -1,0 +1,4 @@
+plant_id,plant_name,location,capacity_mw,eier_hovedaksjonær_raw,owner_id
+TON1,Tonstad,"58.6833,7.0167",960,Agder Energi,1
+ROS1,Roskrepp,"58.4167,7.3833",220,Agder Energi,1
+SIR1,Sira,"58.2833,6.75",640,Statkraft,2

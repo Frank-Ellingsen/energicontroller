@@ -1,0 +1,82 @@
+
+ 
+
+   1. Total Production (MWh)
+       * Description: Calculates the total energy produced across all units and plants.
+       * DAX:
+
+   1         Total Production = SUM(fact_energy_production[production_mwh])
+
+   2. Total Forecasted Production (MWh)
+       * Description: Calculates the total energy forecasted to be produced.
+       * DAX:
+
+   1         Total Forecasted Production = SUM(fact_energy_production[forecast_production_mwh])
+
+   3. Production Variance (MWh)
+       * Description: Shows the difference between actual production and forecasted production.
+       * DAX:
+
+   1         Production Variance = [Total Production] - [Total Forecasted Production]
+
+   4. Production Variance %
+       * Description: Shows the production variance as a percentage of the forecasted production. Helps understand forecast accuracy.
+       * DAX:
+
+   1         Production Variance % = DIVIDE([Production Variance], [Total Forecasted Production])
+
+   5. Average Production per Unit (MWh)
+       * Description: Calculates the average production across all individual units.
+       * DAX:
+
+   1         Average Production per Unit = DIVIDE(SUM(fact_energy_production[production_mwh]), DISTINCTCOUNT(fact_energy_production[unit_id]))
+
+   6. Total Installed Capacity (MW)
+       * Description: Sums up the installed capacity of all units from the dim_unit table. Useful for context and capacity factor calculations.
+       * DAX:
+   1         Total Installed Capacity = SUM(dim_unit[installed_capacity_mw])
+
+   7. Average Water Level (m)
+       * Description: Shows the average water level in the reservoirs for the selected context.
+       * DAX:
+   1         Average Water Level = AVERAGE(fact_energy_production[water_level_m])
+
+   8. Average Magazine Utilization (%)
+       * Description: Shows the average fill percentage of reservoirs.
+       * DAX:
+
+   1         Average Magazine Utilization = AVERAGE(fact_energy_production[magazine_pct])
+
+  ---
+
+  B. Financial Report (CFO Focus)
+
+  These measures focus on revenue generation and financial performance.
+
+   * Data Gap Note: The fact_energy_production.csv structure you provided does not include explicit columns for downtime_hours or generation_cost. Therefore, measures related to operational availability (which
+     impacts costs and revenue) or direct cost calculation cannot be created directly from this data.
+
+   1. Average Price (EUR/MWh)
+       * Description: Calculates the average market price of electricity for the selected period.
+       * DAX:
+   1         Average Price = AVERAGE(fact_energy_production[price_eur_mwh])
+
+   2. Total Revenue (EUR)
+       * Description: Calculates the total revenue generated from actual energy production based on the average price.
+       * DAX:
+   1         Total Revenue = [Total Production] * [Average Price]
+
+   3. Total Forecasted Revenue (EUR)
+       * Description: Calculates the potential revenue based on forecasted production and the average price.
+       * DAX:
+   1         Total Forecasted Revenue = [Total Forecasted Production] * [Average Price]
+
+   4. Revenue Variance (EUR)
+       * Description: Shows the difference between actual revenue and forecasted revenue.
+       * DAX:
+   1         Revenue Variance = [Total Revenue] - [Total Forecasted Revenue]
+
+   5. Revenue Variance %
+       * Description: Shows the revenue variance as a percentage of the forecasted revenue.
+       * DAX:
+   1         Revenue Variance % = DIVIDE([Revenue Variance], [Total Forecasted Revenue])

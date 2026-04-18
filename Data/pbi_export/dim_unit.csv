@@ -1,0 +1,7 @@
+unit_id,plant_id,unit_name,unit_type,installed_capacity_mw,start_year
+AGG1,TON1,Aggregat 1,Francis reversibel,480.0,1968
+AGG2,TON1,Aggregat 2,Francis reversibel,480.0,1968
+AGG1,ROS1,Aggregat 1,Francis,110.0,1980
+AGG2,ROS1,Aggregat 2,Francis,110.0,1980
+AGG1,SIR1,Aggregat 1,Francis,320.0,1963
+AGG2,SIR1,Aggregat 2,Francis,320.0,1963

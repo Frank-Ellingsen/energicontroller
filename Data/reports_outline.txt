@@ -1,0 +1,67 @@
+
+  A. Building the COO Operational Report
+
+  This report should focus on showcasing production efficiency, volume, forecast accuracy, and resource utilization.
+
+  Recommended Visuals and Setup:
+
+   1. Page Title: "Operational Performance Dashboard" or "COO Analytics"
+   2. Slicers (for filtering data):
+       * Add slicers for DimDate[Year], DimDate[Month], dim_plant[plant_name], and dim_owner[owner_name]. This allows users to filter the entire report view.
+   3. Key Performance Indicators (KPIs - Top of the page):
+       * Use Card visuals to display crucial summary metrics.
+           * Card 1: Total Production (MWh)
+           * Card 2: Total Forecasted Production (MWh)
+           * Card 3: Production Variance (MWh)
+           * Card 4: Production Variance % (format as percentage)
+           * Card 5: Total Installed Capacity (MW)
+           * Card 6: Average Water Level (m)
+           * Card 7: Average Magazine Utilization (%) (format as percentage)
+   4. Production Trend Over Time:
+       * Use a Line Chart visual.
+           * X-axis: DimDate[Date] (or DimDate[Month] or DimDate[Year] depending on desired granularity).
+           * Y-axis (Values): Total Production and Total Forecasted Production. This visually shows how actual production tracks against forecasts.
+   5. Production vs. Capacity by Plant/Unit:
+       * Use a Clustered Column Chart or Stacked Column Chart.
+           * X-axis: dim_plant[plant_name] (or dim_unit[unit_name] if you want unit-level detail).
+           * Y-axis (Values): Total Production and Total Installed Capacity. This helps visualize how much of the plant's/unit's capacity is being utilized.
+   6. Detailed Performance Table:
+       * Use a Table visual for granular data.
+           * Rows: DimDate[Date], dim_plant[plant_name], dim_unit[unit_name]
+           * Values: Total Production, Total Forecasted Production, Production Variance (MWh), Production Variance %, Average Water Level, Average Magazine Utilization.
+
+  ---
+
+  B. Building the CFO Financial Report
+
+  This report should focus on revenue generation, financial forecasts, and economic performance.
+
+  Recommended Visuals and Setup:
+
+   1. Page Title: "Financial Performance Dashboard" or "CFO Analytics"
+   2. Slicers (for filtering data):
+       * Add slicers for DimDate[Year], DimDate[Month], dim_plant[plant_name], and dim_owner[owner_name].
+   3. Key Financial Indicators (KPIs - Top of the page):
+       * Use Card visuals.
+           * Card 1: Total Revenue (EUR)
+           * Card 2: Total Forecasted Revenue (EUR)
+           * Card 3: Revenue Variance (EUR)
+           * Card 4: Revenue Variance % (format as percentage)
+           * Card 5: Average Price (EUR/MWh)
+   4. Revenue Trend Over Time:
+       * Use a Line Chart visual.
+           * X-axis: DimDate[Date] (or DimDate[Month] or DimDate[Year]).
+           * Y-axis (Values): Total Revenue (EUR) and Total Forecasted Revenue (EUR). This visualizes revenue accuracy over time.
+   5. Revenue by Plant/Owner:
+       * Use a Clustered Column Chart or Bar Chart.
+           * X-axis: dim_plant[plant_name] or dim_owner[owner_name].
+           * Y-axis (Values): Total Revenue (EUR), Total Forecasted Revenue (EUR).
+   6. Detailed Financial Performance Table:
+       * Use a Table visual for granular data.
+           * Rows: DimDate[Date], dim_plant[plant_name], dim_owner[owner_name]
+           * Values: Total Revenue (EUR), Total Forecasted Revenue (EUR), Revenue Variance (EUR), Revenue Variance %, Average Price (EUR/MWh).
+
+   * Create Measures: If you haven't already, use the DAX formulas provided to create all the suggested measures in your Power BI model.
+   * Build Visuals: Add the recommended visuals to your report pages.
+   * Assign Fields: Drag and drop the measures and dimensions into the appropriate wells (e.g., Axis, Values, Rows, Columns) of each visual.
+   * Format: Adjust colors, fonts, labels, and data formatting (like currency or percentages) to make your reports clear and visually appealing.
